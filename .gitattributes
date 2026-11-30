@@ -1,0 +1,5 @@
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+# os testes comparam estes arquivos byte a byte
+tests/Transcritor.Core.Tests/Fixtures/** -text

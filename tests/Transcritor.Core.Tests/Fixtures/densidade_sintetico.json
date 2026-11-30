@@ -1,0 +1,813 @@
+{
+ "transcription": [
+  {
+   "offsets": {
+    "from": 0,
+    "to": 4000
+   },
+   "text": " hoje vamos ver só o resumo e um quadro aqui,",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 0,
+      "to": 0
+     },
+     "p": 1.0
+    },
+    {
+     "text": " hoje",
+     "offsets": {
+      "from": 0,
+      "to": 400
+     },
+     "p": 0.9
+    },
+    {
+     "text": " vamos",
+     "offsets": {
+      "from": 400,
+      "to": 800
+     },
+     "p": 0.9
+    },
+    {
+     "text": " ver",
+     "offsets": {
+      "from": 800,
+      "to": 1200
+     },
+     "p": 0.9
+    },
+    {
+     "text": " só",
+     "offsets": {
+      "from": 1200,
+      "to": 1600
+     },
+     "p": 0.9
+    },
+    {
+     "text": " o",
+     "offsets": {
+      "from": 1600,
+      "to": 2000
+     },
+     "p": 0.9
+    },
+    {
+     "text": " resumo",
+     "offsets": {
+      "from": 2000,
+      "to": 2400
+     },
+     "p": 0.9
+    },
+    {
+     "text": " e",
+     "offsets": {
+      "from": 2400,
+      "to": 2800
+     },
+     "p": 0.9
+    },
+    {
+     "text": " um",
+     "offsets": {
+      "from": 2800,
+      "to": 3200
+     },
+     "p": 0.9
+    },
+    {
+     "text": " quadro",
+     "offsets": {
+      "from": 3200,
+      "to": 3600
+     },
+     "p": 0.9
+    },
+    {
+     "text": " aqui,",
+     "offsets": {
+      "from": 3600,
+      "to": 4000
+     },
+     "p": 0.9
+    }
+   ]
+  },
+  {
+   "offsets": {
+    "from": 4000,
+    "to": 8000
+   },
+   "text": " só pra ficar claro, aqui está o calendário da equipe,",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 4000,
+      "to": 4000
+     },
+     "p": 1.0
+    },
+    {
+     "text": " só",
+     "offsets": {
+      "from": 4000,
+      "to": 4400
+     },
+     "p": 0.9
+    },
+    {
+     "text": " pra",
+     "offsets": {
+      "from": 4400,
+      "to": 4800
+     },
+     "p": 0.9
+    },
+    {
+     "text": " ficar",
+     "offsets": {
+      "from": 4800,
+      "to": 5200
+     },
+     "p": 0.9
+    },
+    {
+     "text": " claro,",
+     "offsets": {
+      "from": 5200,
+      "to": 5600
+     },
+     "p": 0.9
+    },
+    {
+     "text": " aqui",
+     "offsets": {
+      "from": 5600,
+      "to": 6000
+     },
+     "p": 0.9
+    },
+    {
+     "text": " está",
+     "offsets": {
+      "from": 6000,
+      "to": 6400
+     },
+     "p": 0.9
+    },
+    {
+     "text": " o",
+     "offsets": {
+      "from": 6400,
+      "to": 6800
+     },
+     "p": 0.9
+    },
+    {
+     "text": " calendário",
+     "offsets": {
+      "from": 6800,
+      "to": 7200
+     },
+     "p": 0.9
+    },
+    {
+     "text": " da",
+     "offsets": {
+      "from": 7200,
+      "to": 7600
+     },
+     "p": 0.9
+    },
+    {
+     "text": " equipe,",
+     "offsets": {
+      "from": 7600,
+      "to": 8000
+     },
+     "p": 0.9
+    }
+   ]
+  },
+  {
+   "offsets": {
+    "from": 8000,
+    "to": 8100
+   },
+   "text": " aqui está o calendário da equipe, e aqui nessa planilha de prazos tem as datas",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 8000,
+      "to": 8000
+     },
+     "p": 1.0
+    },
+    {
+     "text": " aqui",
+     "offsets": {
+      "from": 8000,
+      "to": 8006
+     },
+     "p": 0.9
+    },
+    {
+     "text": " está",
+     "offsets": {
+      "from": 8006,
+      "to": 8012
+     },
+     "p": 0.9
+    },
+    {
+     "text": " o",
+     "offsets": {
+      "from": 8012,
+      "to": 8018
+     },
+     "p": 0.9
+    },
+    {
+     "text": " calendário",
+     "offsets": {
+      "from": 8018,
+      "to": 8024
+     },
+     "p": 0.9
+    },
+    {
+     "text": " da",
+     "offsets": {
+      "from": 8024,
+      "to": 8030
+     },
+     "p": 0.9
+    },
+    {
+     "text": " equipe,",
+     "offsets": {
+      "from": 8030,
+      "to": 8036
+     },
+     "p": 0.9
+    },
+    {
+     "text": " e",
+     "offsets": {
+      "from": 8036,
+      "to": 8042
+     },
+     "p": 0.9
+    },
+    {
+     "text": " aqui",
+     "offsets": {
+      "from": 8042,
+      "to": 8048
+     },
+     "p": 0.9
+    },
+    {
+     "text": " nessa",
+     "offsets": {
+      "from": 8048,
+      "to": 8054
+     },
+     "p": 0.9
+    },
+    {
+     "text": " planilha",
+     "offsets": {
+      "from": 8054,
+      "to": 8060
+     },
+     "p": 0.9
+    },
+    {
+     "text": " de",
+     "offsets": {
+      "from": 8060,
+      "to": 8066
+     },
+     "p": 0.9
+    },
+    {
+     "text": " prazos",
+     "offsets": {
+      "from": 8066,
+      "to": 8072
+     },
+     "p": 0.9
+    },
+    {
+     "text": " tem",
+     "offsets": {
+      "from": 8072,
+      "to": 8078
+     },
+     "p": 0.9
+    },
+    {
+     "text": " as",
+     "offsets": {
+      "from": 8078,
+      "to": 8084
+     },
+     "p": 0.9
+    },
+    {
+     "text": " datas",
+     "offsets": {
+      "from": 8084,
+      "to": 8090
+     },
+     "p": 0.9
+    }
+   ]
+  },
+  {
+   "offsets": {
+    "from": 8100,
+    "to": 12000
+   },
+   "text": " e aqui nessa planilha de prazos tem as datas que a gente combinou.",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 8100,
+      "to": 8100
+     },
+     "p": 1.0
+    },
+    {
+     "text": " e",
+     "offsets": {
+      "from": 8100,
+      "to": 8400
+     },
+     "p": 0.9
+    },
+    {
+     "text": " aqui",
+     "offsets": {
+      "from": 8400,
+      "to": 8700
+     },
+     "p": 0.9
+    },
+    {
+     "text": " nessa",
+     "offsets": {
+      "from": 8700,
+      "to": 9000
+     },
+     "p": 0.9
+    },
+    {
+     "text": " planilha",
+     "offsets": {
+      "from": 9000,
+      "to": 9300
+     },
+     "p": 0.9
+    },
+    {
+     "text": " de",
+     "offsets": {
+      "from": 9300,
+      "to": 9600
+     },
+     "p": 0.9
+    },
+    {
+     "text": " prazos",
+     "offsets": {
+      "from": 9600,
+      "to": 9900
+     },
+     "p": 0.9
+    },
+    {
+     "text": " tem",
+     "offsets": {
+      "from": 9900,
+      "to": 10200
+     },
+     "p": 0.9
+    },
+    {
+     "text": " as",
+     "offsets": {
+      "from": 10200,
+      "to": 10500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " datas",
+     "offsets": {
+      "from": 10500,
+      "to": 10800
+     },
+     "p": 0.9
+    },
+    {
+     "text": " que",
+     "offsets": {
+      "from": 10800,
+      "to": 11100
+     },
+     "p": 0.9
+    },
+    {
+     "text": " a",
+     "offsets": {
+      "from": 11100,
+      "to": 11400
+     },
+     "p": 0.9
+    },
+    {
+     "text": " gente",
+     "offsets": {
+      "from": 11400,
+      "to": 11700
+     },
+     "p": 0.9
+    },
+    {
+     "text": " combinou.",
+     "offsets": {
+      "from": 11700,
+      "to": 12000
+     },
+     "p": 0.9
+    }
+   ]
+  },
+  {
+   "offsets": {
+    "from": 15000,
+    "to": 15500
+   },
+   "text": " aqui a gente confirma o horário reunião, sala, andar, bloco",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 15000,
+      "to": 15000
+     },
+     "p": 1.0
+    },
+    {
+     "text": " aqui",
+     "offsets": {
+      "from": 15000,
+      "to": 15050
+     },
+     "p": 0.9
+    },
+    {
+     "text": " a",
+     "offsets": {
+      "from": 15050,
+      "to": 15100
+     },
+     "p": 0.9
+    },
+    {
+     "text": " gente",
+     "offsets": {
+      "from": 15100,
+      "to": 15150
+     },
+     "p": 0.9
+    },
+    {
+     "text": " confirma",
+     "offsets": {
+      "from": 15150,
+      "to": 15200
+     },
+     "p": 0.9
+    },
+    {
+     "text": " o",
+     "offsets": {
+      "from": 15200,
+      "to": 15250
+     },
+     "p": 0.9
+    },
+    {
+     "text": " horário",
+     "offsets": {
+      "from": 15250,
+      "to": 15300
+     },
+     "p": 0.9
+    },
+    {
+     "text": " reunião,",
+     "offsets": {
+      "from": 15300,
+      "to": 15350
+     },
+     "p": 0.9
+    },
+    {
+     "text": " sala,",
+     "offsets": {
+      "from": 15350,
+      "to": 15400
+     },
+     "p": 0.9
+    },
+    {
+     "text": " andar,",
+     "offsets": {
+      "from": 15400,
+      "to": 15450
+     },
+     "p": 0.9
+    },
+    {
+     "text": " bloco",
+     "offsets": {
+      "from": 15450,
+      "to": 15500
+     },
+     "p": 0.9
+    }
+   ]
+  },
+  {
+   "offsets": {
+    "from": 15500,
+    "to": 19000
+   },
+   "text": " aqui a gente confirma o horário da reunião.",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 15500,
+      "to": 15500
+     },
+     "p": 1.0
+    },
+    {
+     "text": " aqui",
+     "offsets": {
+      "from": 15500,
+      "to": 15937
+     },
+     "p": 0.3
+    },
+    {
+     "text": " a",
+     "offsets": {
+      "from": 15937,
+      "to": 16374
+     },
+     "p": 0.3
+    },
+    {
+     "text": " gente",
+     "offsets": {
+      "from": 16374,
+      "to": 16811
+     },
+     "p": 0.3
+    },
+    {
+     "text": " confirma",
+     "offsets": {
+      "from": 16811,
+      "to": 17248
+     },
+     "p": 0.3
+    },
+    {
+     "text": " o",
+     "offsets": {
+      "from": 17248,
+      "to": 17685
+     },
+     "p": 0.3
+    },
+    {
+     "text": " horário",
+     "offsets": {
+      "from": 17685,
+      "to": 18122
+     },
+     "p": 0.3
+    },
+    {
+     "text": " da",
+     "offsets": {
+      "from": 18122,
+      "to": 18559
+     },
+     "p": 0.3
+    },
+    {
+     "text": " reunião.",
+     "offsets": {
+      "from": 18559,
+      "to": 18996
+     },
+     "p": 0.3
+    }
+   ]
+  },
+  {
+   "offsets": {
+    "from": 19000,
+    "to": 21000
+   },
+   "text": " Legendas pela comunidade Amara.org",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 19000,
+      "to": 19000
+     },
+     "p": 1.0
+    },
+    {
+     "text": " Legendas",
+     "offsets": {
+      "from": 19000,
+      "to": 19500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " pela",
+     "offsets": {
+      "from": 19500,
+      "to": 20000
+     },
+     "p": 0.9
+    },
+    {
+     "text": " comunidade",
+     "offsets": {
+      "from": 20000,
+      "to": 20500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " Amara.org",
+     "offsets": {
+      "from": 20500,
+      "to": 21000
+     },
+     "p": 0.9
+    }
+   ]
+  },
+  {
+   "offsets": {
+    "from": 21000,
+    "to": 24000
+   },
+   "text": " Encerra a reunião e é isso.",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 21000,
+      "to": 21000
+     },
+     "p": 1.0
+    },
+    {
+     "text": " Encerra",
+     "offsets": {
+      "from": 21000,
+      "to": 21500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " a",
+     "offsets": {
+      "from": 21500,
+      "to": 22000
+     },
+     "p": 0.9
+    },
+    {
+     "text": " reunião",
+     "offsets": {
+      "from": 22000,
+      "to": 22500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " e",
+     "offsets": {
+      "from": 22500,
+      "to": 23000
+     },
+     "p": 0.9
+    },
+    {
+     "text": " é",
+     "offsets": {
+      "from": 23000,
+      "to": 23500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " isso.",
+     "offsets": {
+      "from": 23500,
+      "to": 24000
+     },
+     "p": 0.9
+    }
+   ]
+  },
+  {
+   "offsets": {
+    "from": 24000,
+    "to": 27000
+   },
+   "text": " Encerra a reunião e é isso.",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 24000,
+      "to": 24000
+     },
+     "p": 1.0
+    },
+    {
+     "text": " Encerra",
+     "offsets": {
+      "from": 24000,
+      "to": 24500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " a",
+     "offsets": {
+      "from": 24500,
+      "to": 25000
+     },
+     "p": 0.9
+    },
+    {
+     "text": " reunião",
+     "offsets": {
+      "from": 25000,
+      "to": 25500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " e",
+     "offsets": {
+      "from": 25500,
+      "to": 26000
+     },
+     "p": 0.9
+    },
+    {
+     "text": " é",
+     "offsets": {
+      "from": 26000,
+      "to": 26500
+     },
+     "p": 0.9
+    },
+    {
+     "text": " isso.",
+     "offsets": {
+      "from": 26500,
+      "to": 27000
+     },
+     "p": 0.9
+    }
+   ]
+  }
+ ]
+}

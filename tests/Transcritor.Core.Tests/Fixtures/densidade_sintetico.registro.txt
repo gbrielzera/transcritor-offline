@@ -1,0 +1,4 @@
+[00:00:08] DENSIDADE (15 palavras em 0.1 s): aqui está o calendário da equipe, e aqui nessa planilha de prazos tem as datas
+[00:00:15] DENSIDADE (10 palavras em 0.5 s): aqui a gente confirma o horário reunião, sala, andar, bloco
+[00:00:19] FANTASMA: Legendas pela comunidade Amara.org
+[00:00:24] REPETIÇÃO #2: Encerra a reunião e é isso.

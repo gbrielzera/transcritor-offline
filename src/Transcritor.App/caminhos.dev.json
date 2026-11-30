@@ -1,0 +1,6 @@
+{
+  "whisperCli": "D:\\TranscritorDev\\tools\\whisper\\Release\\whisper-cli.exe",
+  "ffmpeg": "D:\\TranscritorDev\\tools\\ffmpeg\\ffmpeg-n8.1-latest-win64-lgpl-shared-8.1\\bin\\ffmpeg.exe",
+  "modelos": "D:\\TranscritorDev\\models",
+  "trabalho": "D:\\TranscritorDev\\tmp\\app"
+}

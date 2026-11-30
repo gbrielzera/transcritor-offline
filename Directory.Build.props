@@ -1,0 +1,10 @@
+<Project>
+  <!-- Saídas de compilação (bin/obj) ficam no D:, nunca no SSD C: -->
+  <PropertyGroup>
+    <TranscritorBuildRoot>D:\TranscritorDev\build\</TranscritorBuildRoot>
+    <BaseIntermediateOutputPath>$(TranscritorBuildRoot)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(TranscritorBuildRoot)bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

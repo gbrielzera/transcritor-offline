@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+*.user
+__pycache__/
+*.pyc
+
+# dados de uso: nunca vão para o repositório
+gravacoes/
+trabalho/
+configuracoes.json
+erros.log
+*.wav
+*.mp4
+*.bin
+*.zip

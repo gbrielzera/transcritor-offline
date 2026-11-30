@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Transcritor.Core\Transcritor.Core.csproj" />
+    <ProjectReference Include="..\Transcritor.Captura\Transcritor.Captura.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>   <!-- só pelo ícone na área de notificação (NotifyIcon) -->
+    <AssemblyName>Transcritor</AssemblyName>
+    <Product>Transcritor</Product>
+    <Description>Transcritor de áudio 100% local</Description>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <!-- evita nomes ambíguos (MessageBox, Application...) entre WPF e WinForms -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <!-- Em desenvolvimento, aponta motor/modelos para D:\TranscritorDev (no pacote final eles ficam ao lado do .exe) -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <None Include="caminhos.dev.json" Link="caminhos.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <None Remove="caminhos.dev.json" />
+  </ItemGroup>
+
+</Project>

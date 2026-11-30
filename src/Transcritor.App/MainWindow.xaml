@@ -1,0 +1,217 @@
+﻿<Window x:Class="Transcritor.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Transcritor" Width="860" Height="680" MinWidth="620" MinHeight="480"
+        WindowStartupLocation="CenterScreen" AllowDrop="True"
+        Drop="Janela_Drop" DragOver="Janela_DragOver" Closing="Janela_Closing"
+        FontFamily="Segoe UI" FontSize="14" Background="#FAFAFA">
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo/>
+    </Window.TaskbarItemInfo>
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="16,7"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="MinWidth" Value="110"/>
+        </Style>
+        <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#1F5FBF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#1A4FA0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20,16,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Text="Transcritor" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock Text="Processamento 100% local — o áudio e o texto não saem deste computador."
+                       Foreground="#5A5A5A" FontSize="12.5"/>
+        </StackPanel>
+
+        <!-- 1. Gravar ou abrir -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <DockPanel LastChildFill="True">
+                <Button x:Name="BtnGravar" DockPanel.Dock="Left" Content="● Gravar reunião" Click="BtnGravar_Click"
+                        Foreground="#B3261E" FontWeight="SemiBold"
+                        ToolTip="Grava o seu microfone e o áudio do computador (os participantes da chamada) em faixas separadas."/>
+                <Button x:Name="BtnAbrir" DockPanel.Dock="Left" Content="Abrir arquivo…" Click="BtnAbrir_Click"
+                        ToolTip="Áudio ou vídeo (MP4, MP3, M4A, WAV, FLAC, OGG…) ou uma gravação anterior (gravacao.json). Também pode arrastar para a janela."/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtArquivo" Text="Grave uma reunião ou abra um arquivo (também pode arrastar para cá)."
+                               TextTrimming="CharacterEllipsis" Foreground="#333"/>
+                    <TextBlock x:Name="TxtArquivoInfo" FontSize="12" Foreground="#6A6A6A" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Painel de gravação (só aparece gravando) -->
+            <Border x:Name="PainelGravacao" Visibility="Collapsed" Margin="0,10,0,0" Padding="12,10"
+                    Background="#FFF4F3" BorderBrush="#E8B4AF" BorderThickness="1" CornerRadius="3">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,18,0">
+                        <TextBlock x:Name="TxtGravando" Text="● GRAVANDO" Foreground="#B3261E" FontWeight="Bold" FontSize="15"/>
+                        <TextBlock x:Name="TxtTempoGravacao" Text="00:00:00" FontSize="24" FontFamily="Consolas" Foreground="#222"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtNomeMic" FontSize="12" Foreground="#555" TextTrimming="CharacterEllipsis"/>
+                        <ProgressBar x:Name="NivelMic" Height="6" Minimum="0" Maximum="1" Foreground="#2E7D32" Margin="0,2,0,6"/>
+                        <TextBlock x:Name="TxtNomeSaida" FontSize="12" Foreground="#555" TextTrimming="CharacterEllipsis"/>
+                        <ProgressBar x:Name="NivelSaida" Height="6" Minimum="0" Maximum="1" Foreground="#1F5FBF" Margin="0,2,0,6"/>
+                        <TextBlock FontSize="11.5" Foreground="#7A4A45" TextWrapping="Wrap"
+                                   Text="Avise os participantes que a reunião está sendo gravada e siga as regras da sua empresa e a LGPD."/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                        <Button x:Name="BtnPausar" Content="Pausar" Click="BtnPausar_Click" MinWidth="90"/>
+                        <Button x:Name="BtnFinalizar" Content="■ Finalizar" Click="BtnFinalizar_Click" MinWidth="100" Margin="0"
+                                FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- 2. Transcrever -->
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="BtnTranscrever" Grid.Column="0" Content="Transcrever" Style="{StaticResource Principal}"
+                    IsEnabled="False" Click="BtnTranscrever_Click"/>
+            <Button x:Name="BtnCancelar" Grid.Column="1" Content="Cancelar" IsEnabled="False" Click="BtnCancelar_Click"/>
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <ProgressBar x:Name="Progresso" Height="8" Minimum="0" Maximum="1" Value="0"/>
+                <TextBlock x:Name="TxtStatus" FontSize="12" Foreground="#5A5A5A" Margin="0,4,0,0"
+                           Text="O processamento roda em segundo plano, com prioridade baixa: você pode usar o PC normalmente."
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 3. Resultado -->
+        <Border Grid.Row="3" BorderBrush="#D6D6D6" BorderThickness="1" Background="White" CornerRadius="3">
+            <Grid>
+                <TextBox x:Name="TxtResultado" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Padding="10"
+                         VerticalScrollBarVisibility="Auto" FontSize="14.5" FontFamily="Segoe UI"
+                         Text=""/>
+
+                <!-- Andamento (aparece durante a transcrição, no lugar do resultado) -->
+                <ScrollViewer x:Name="PainelAndamento" Visibility="Collapsed" Background="White"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel VerticalAlignment="Center" Margin="32,16" MaxWidth="560">
+                        <TextBlock x:Name="TxtPorcentagem" Text="0%" FontSize="52" FontWeight="Light" Foreground="#1F5FBF"
+                                   HorizontalAlignment="Center"/>
+                        <ProgressBar x:Name="ProgressoGrande" Height="14" Minimum="0" Maximum="1" Margin="0,2,0,10"/>
+                        <TextBlock x:Name="TxtOnde" FontSize="15" HorizontalAlignment="Center" TextWrapping="Wrap"
+                                   TextAlignment="Center"/>
+                        <Grid Margin="0,18,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Tempo decorrido" FontSize="12" Foreground="#6A6A6A" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="TxtDecorrido" Text="00:00:00" FontSize="18" FontFamily="Consolas" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Tempo restante" FontSize="12" Foreground="#6A6A6A" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="TxtRestante" Text="calculando…" FontSize="18" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Término previsto" FontSize="12" Foreground="#6A6A6A" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="TxtTermino" Text="—" FontSize="18" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="TxtAvisoAndamento" Margin="0,20,0,0" FontSize="12" Foreground="#6A6A6A"
+                                   TextWrapping="Wrap" TextAlignment="Center"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- 4. Salvar -->
+        <DockPanel Grid.Row="4" Margin="0,12,0,0" LastChildFill="True">
+            <Button x:Name="BtnSalvar" DockPanel.Dock="Left" Content="Salvar TXT…" Style="{StaticResource Principal}"
+                    IsEnabled="False" Click="BtnSalvar_Click"/>
+            <Button x:Name="BtnRegistro" DockPanel.Dock="Left" Content="O que foi ajustado?" IsEnabled="False"
+                    Click="BtnRegistro_Click"
+                    ToolTip="Mostra cada trecho removido (texto sem áudio, frases-fantasma, repetições) e cada grafia corrigida pelo glossário."/>
+            <TextBlock x:Name="TxtResumo" VerticalAlignment="Center" FontSize="12.5" Foreground="#5A5A5A"
+                       TextWrapping="Wrap"/>
+        </DockPanel>
+
+        <!-- 5. Avançado -->
+        <Expander Grid.Row="5" Header="Avançado" Margin="0,12,0,0" FontSize="13">
+            <Grid Margin="4,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Modelo:" VerticalAlignment="Center" Margin="0,0,10,6"/>
+                <ComboBox x:Name="CmbModelo" Grid.Row="0" Grid.Column="1" Margin="0,0,0,6"
+                          SelectionChanged="CmbModelo_SelectionChanged"/>
+                <TextBlock x:Name="TxtNotaModelo" Grid.Row="1" Grid.Column="1" FontSize="12" Foreground="#6A6A6A"
+                           TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                <TextBlock Grid.Row="2" Text="Glossário:" VerticalAlignment="Center" Margin="0,0,10,6"/>
+                <DockPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,6">
+                    <Button x:Name="BtnGlossario" DockPanel.Dock="Right" Content="Escolher…" MinWidth="90" Margin="8,0,0,0"
+                            Click="BtnGlossario_Click"/>
+                    <Button x:Name="BtnSemGlossario" DockPanel.Dock="Right" Content="Remover" MinWidth="80" Margin="8,0,0,0"
+                            Click="BtnSemGlossario_Click"/>
+                    <TextBlock x:Name="TxtGlossario" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                               Foreground="#333"
+                               ToolTip="Arquivo .txt com um termo por linha (nomes, siglas, termos técnicos). Usa 2 passadas: dobra o tempo de processamento."/>
+                </DockPanel>
+
+                <TextBlock Grid.Row="3" Text="Processador:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+                    <RadioButton x:Name="RbMetade" Content="Metade (recomendado: o PC continua usável)" Margin="0,0,16,0"
+                                 VerticalContentAlignment="Center" Checked="RbProcessador_Checked"/>
+                    <RadioButton x:Name="RbTodo" Content="Todo (mais rápido, PC fica lento)"
+                                 VerticalContentAlignment="Center" Checked="RbProcessador_Checked"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="4" Text="Gravações:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+                <DockPanel Grid.Row="4" Grid.Column="1" Margin="0,8,0,0">
+                    <Button x:Name="BtnPastaGravacoes" DockPanel.Dock="Right" Content="Alterar…" MinWidth="90" Margin="8,0,0,0"
+                            Click="BtnPastaGravacoes_Click"/>
+                    <Button x:Name="BtnAbrirPastaGravacoes" DockPanel.Dock="Right" Content="Abrir pasta" MinWidth="90" Margin="8,0,0,0"
+                            Click="BtnAbrirPastaGravacoes_Click"/>
+                    <TextBlock x:Name="TxtPastaGravacoes" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#333"/>
+                </DockPanel>
+
+                <TextBlock Grid.Row="5" Text="Interrupções:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+                <CheckBox x:Name="ChkSalvarPartes" Grid.Row="5" Grid.Column="1" Margin="0,8,0,0" VerticalContentAlignment="Center"
+                          Click="ChkSalvarPartes_Click"
+                          ToolTip="Divide o áudio em partes de ~5 min e guarda cada parte pronta. Se a transcrição for interrompida, ela continua de onde parou. Com glossário isso já é feito sempre.">
+                    <TextBlock Text="Salvar o andamento a cada 5 min (pode reduzir um pouco a precisão)" TextWrapping="Wrap"/>
+                </CheckBox>
+            </Grid>
+        </Expander>
+    </Grid>
+</Window>

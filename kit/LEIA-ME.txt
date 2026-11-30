@@ -1,0 +1,79 @@
+TRANSCRITOR - versao portatil
+=============================
+
+Grava reunioes e transcreve audio/video NESTE computador.
+Nada e instalado. Nada e enviado para a internet. Nao precisa de administrador.
+
+COMO COMECAR
+1. Descompacte a pasta inteira (nao rode de dentro do .zip).
+   Prefira um local FORA do OneDrive (ex.: C:\Transcritor ou D:\Transcritor).
+   Se a pasta estiver no OneDrive, as gravacoes vao para a nuvem.
+2. De dois cliques em Transcritor.exe.
+   - Se aparecer "O Windows protegeu o computador" (SmartScreen) ou o antivirus
+     bloquear algo, ANOTE a mensagem e o nome do arquivo. O programa nao tem
+     assinatura digital. Seguir em frente ou nao depende da politica da empresa.
+
+GRAVAR UMA REUNIAO
+1. Avise os participantes (consentimento / LGPD / regras da empresa).
+2. Clique em "Gravar reuniao". O programa grava o SEU microfone e o AUDIO DO
+   COMPUTADOR (o que os outros falam), no dispositivo padrao de comunicacao.
+3. Confira os dois medidores: se um nao se mexe quando deveria, o dispositivo
+   usado pelo Teams pode ser outro (veja o nome mostrado na tela).
+4. Use fone de ouvido quando puder (com caixa de som o microfone capta os outros
+   de novo, e sons de outros programas entram na gravacao).
+5. "Finalizar" e depois "Transcrever". A transcricao roda em segundo plano.
+
+TRANSCREVER UM ARQUIVO
+"Abrir arquivo" (ou arraste para a janela): MP4, MP3, M4A, WAV, FLAC, OGG etc.
+O arquivo original nunca e modificado.
+
+SEGUNDO PLANO, ANDAMENTO E COMO FECHAR
+- O "X" NAO fecha o programa: ele vai para a area de notificacao, perto do
+  relogio (as vezes dentro da setinha ^). Gravacao e transcricao continuam.
+  O icone fica VERMELHO enquanto grava. Clique nele para voltar.
+- Para fechar de verdade: botao direito no icone > Sair.
+- Durante a transcricao a janela mostra porcentagem, parte atual, tempo
+  decorrido, tempo restante e horario previsto. Passe o mouse no icone para
+  ver o resumo. Um aviso aparece quando terminar.
+- Enquanto grava ou transcreve, o programa impede a suspensao automatica.
+  Fechar a tampa do notebook ainda suspende. Deixe na tomada.
+
+SE A TRANSCRICAO FOR INTERROMPIDA (Cancelar, Sair, PC desligado, falta de luz)
+- PADRAO (sem glossario): o arquivo e transcrito inteiro, que foi o que deu o
+  melhor resultado nos testes. Se interromper, comeca de novo.
+- Para poder continuar de onde parou: marque "Avancado > Salvar o andamento a
+  cada 5 min". Pode reduzir um pouco a precisao.
+- COM glossario o andamento e salvo sempre.
+- Havendo algo salvo, abra o mesmo arquivo e clique em Transcrever. Perde-se so
+  a etapa que estava em andamento (cerca de 5 minutos de audio).
+
+NOMES E SIGLAS (recomendado)
+Edite uma copia de glossario-exemplo.txt (um termo por linha) e escolha-a em
+"Avancado > Glossario". A transcricao passa a fazer 2 passadas (cerca do dobro
+do tempo) e acerta bem mais nomes e siglas.
+
+MODELOS (Avancado > Modelo)
+- Turbo q5: padrao; mais rapido e leve.
+- Large-v3 q5: aproveita melhor o glossario; cerca de 1,5x a 2x mais lento e
+  usa ~2,2 GB de memoria.
+Ainda estamos avaliando qual e melhor nas suas reunioes.
+
+LIMITACOES CONHECIDAS
+- Transcricao nao e perfeita: palavras com [palavra?] merecem conferencia.
+- Nao separa quem falou o que.
+- Nao exporta DOCX ainda.
+
+DIAGNOSTICO (primeira vez neste PC)
+Abra a pasta "diagnostico" e de dois cliques em TESTAR.bat. Leva alguns minutos,
+mede a velocidade deste computador e grava resultado_teste.txt (sem audio).
+Em um passo ele pede para voce falar 10 s no microfone (teste_mic.wav, pode apagar).
+
+ONDE FICAM OS DADOS
+- gravacoes\            gravacoes (mude em Avancado > Gravacoes)
+- configuracoes.json    preferencias
+- trabalho\             progresso de transcricoes interrompidas (audio e texto
+                        parcial; apagado ao concluir ou apos 30 dias)
+- erros.log             so aparece se houver erro (nao contem audio nem texto)
+Para remover tudo, apague a pasta.
+
+LICENCAS: pasta "licencas".
