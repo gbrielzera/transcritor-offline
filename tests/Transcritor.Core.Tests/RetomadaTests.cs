@@ -84,7 +84,7 @@ public class RetomadaTests : IDisposable
         {
             if (Chamadas.Count + 1 == falharNaChamada) throw new ErroTranscricao("queda simulada");
             Chamadas.Add(op);
-            var palavra = op.Prompt is null ? "Tainara" : "corrigida";
+            var palavra = op.Prompt == PedidoTranscricao.DicaPontuacao ? "Tainara" : "corrigida";   // 1ª × 2ª passada
             var unica = "n" + Guid.NewGuid().ToString("N")[..8];   // frases iguais seriam removidas como repetição
             var json = baseSaida + ".json";
             File.WriteAllText(json, $$"""
@@ -160,7 +160,7 @@ public class RetomadaTests : IDisposable
         var r = await new ServicoTranscricao(m.Caminhos, segundo).TranscreverAsync(m.Pedido, null, default);
 
         Assert.Equal(3, segundo.Chamadas.Count);
-        Assert.All(segundo.Chamadas, op => Assert.Equal("Thaynara", op.Prompt));
+        Assert.All(segundo.Chamadas, op => Assert.Equal(PedidoTranscricao.DicaPontuacao + " Thaynara.", op.Prompt));
         Assert.All(segundo.Chamadas, op => Assert.True(op.RepetirPrompt));   // padrão medido em docs/05
         Assert.Contains("Thaynara", r.TermosUsados);
         Assert.Equal(4, r.Texto.Split("corrigida").Length - 1);             // texto final vem da 2ª passada

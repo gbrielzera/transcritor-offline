@@ -50,7 +50,7 @@ public sealed partial class MotorWhisperCli(string whisperCli) : IMotorTranscric
         };
         if (!string.IsNullOrWhiteSpace(op.Prompt))
         {
-            args.Add("--prompt"); args.Add(op.Prompt);
+            args.Add("--prompt"); args.Add(ArgumentoUtf8.Preparar(op.Prompt));
             if (op.RepetirPrompt) args.Add("--carry-initial-prompt");
         }
 

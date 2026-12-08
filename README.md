@@ -38,6 +38,9 @@ Com [whisper.cpp](https://github.com/ggml-org/whisper.cpp) e o modelo Whisper La
 - Num notebook i7 de 11ª geração, a **estimativa** é de ~1h35 por hora de áudio (o dobro com glossário), extrapolada
   de um teste de 3 minutos.
 
+- Na primeira reunião real (~10 min) a versão 0.1.0 perdeu quase toda a pontuação; a 0.2.0 corrige isso e os
+  acentos dos termos do glossário ([medição](docs/06-pontuacao-e-acentos.md)).
+
 Confira sempre nomes e números. Os métodos e as limitações das medições estão em [docs/](docs/).
 
 ## O que ainda não foi testado

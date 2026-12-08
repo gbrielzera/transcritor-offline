@@ -15,7 +15,7 @@
     <AssemblyName>Transcritor</AssemblyName>
     <Product>Transcritor</Product>
     <Description>Transcritor de áudio 100% local</Description>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
   </PropertyGroup>
 
   <!-- evita nomes ambíguos (MessageBox, Application...) entre WPF e WinForms -->

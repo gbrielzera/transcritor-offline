@@ -13,7 +13,7 @@ public sealed class TrabalhoSalvo
 {
     public const string NomeManifesto = "trabalho.json";
     public const string NomeTrava = "em_uso.lock";
-    private const int VersaoFormato = 1;
+    private const int VersaoFormato = 2;   // 2: com a dica de pontuação (partes antigas não são misturadas)
 
     public int Versao { get; set; } = VersaoFormato;
     public string Origem { get; set; } = "";

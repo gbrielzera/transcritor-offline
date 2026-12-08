@@ -12,9 +12,16 @@ public sealed record PedidoTranscricao(
     Glossario? Glossario = null,
     OpcoesPos? OpcoesPos = null,
     int? DuracaoParteS = null,           // null = automático (ver ParteEfetivaS); 0 = arquivo inteiro
-    bool RepetirPrompt = true)          // 2ª passada: repete os termos-dica ao longo do áudio (docs/05)
+    bool RepetirPrompt = true)          // repete a dica ao longo do áudio (docs/05 e docs/06)
 {
     public const int ParteComCheckpointS = 300;
+
+    /// <summary>
+    /// Texto já pontuado dado como "dica" ao modelo: sem ela, a pontuação sumiu quase toda numa reunião real (docs/06).
+    /// Não é instrução nem aparece na transcrição. Mudar a frase exige medir de novo.
+    /// </summary>
+    public const string DicaPontuacao =
+        "Oi, pessoal, tudo bem? Vamos falar do projeto. Primeiro eu falo e, depois, cada um conta o que fez, certo?";
 
     /// <summary>
     /// Tamanho de parte realmente usado. Automático: SEM glossário o arquivo vai inteiro, porque dividir piorou a
@@ -96,7 +103,7 @@ public sealed class ServicoTranscricao(Caminhos caminhos, IMotorTranscricao? mot
             var usaGlossario = pedido.Glossario is { Termos.Count: > 0 };
             var passadas = usaGlossario ? 2 : 1;
             var op = new OpcoesMotor(caminhos.Modelo(pedido.Modelo), caminhos.ModeloVad, pedido.Threads ?? ThreadsPadrao,
-                                     RepetirPrompt: pedido.RepetirPrompt);
+                                     Prompt: PedidoTranscricao.DicaPontuacao, RepetirPrompt: pedido.RepetirPrompt);
             double total = t.Partes.Sum(p => p.Amostras) * (double)passadas, feito = 0, feitoAgora = 0;
             var termosUsados = new List<string>();
             var jsons = new List<(string Json, int DeslocamentoMs)>();
@@ -119,7 +126,8 @@ public sealed class ServicoTranscricao(Caminhos caminhos, IMotorTranscricao? mot
                         else
                         {
                             termosUsados.AddRange(termos);
-                            opParte = op with { Prompt = Glossario.MontarPrompt(termos) };
+                            // os termos vêm depois da frase pontuada: os dois usam o mesmo campo do motor
+                            opParte = op with { Prompt = $"{PedidoTranscricao.DicaPontuacao} {Glossario.MontarPrompt(termos)}." };
                         }
                     }
 
